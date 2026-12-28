@@ -4,24 +4,379 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ninad Gawad</title>
-<meta name="description" content="Ninad Gawad: technology executive in financial services. AI, platform modernization and regulated delivery at scale.">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A simple personal profile page for a technology leader. It shows a headline, a short bio, an overview of professional skills, personal projects, a blog list, favourite links and contact details. It has an evening-sky navy design in dark and light themes with a theme switch with serif headings, one warm amber button and a soft fluid animation in the background that swirls as you move the pointer or scroll. Also known as a personal website, an online CV or a profile page.">
+<meta name="description" content="Ninad Gawad: technology leader in platforms, AI and engineering at scale.">
+<meta property="og:title" content="Ninad Gawad">
+<meta property="og:description" content="Technology leader: platforms, AI and engineering at scale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230B1730%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Georgia,serif%27 font-size=%2730%27 fill=%27%23E6ECF5%27 text-anchor=%27middle%27%3ENG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mute:light-dark(#545a62,#9aa6a8);--teal:light-dark(#0b5d63,#5fc4c9)}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px}
-main{max-width:620px;border-left:4px solid var(--teal);padding-left:28px}
-h1{font:400 clamp(36px,6vw,52px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 16px}
-p{margin:0 0 14px;color:var(--mute)}
-a{color:var(--teal);font-weight:600}
+:root{color-scheme:dark;--night:#0B1730;--dusk:#13233F;--starlight:#E6ECF5;--haze:#9FB0CA;--clear:#8FB8E8;--amber:#F2B880;--rule:#24375A;--midnight:#070F22;--on-amber:#0B1730;--band-bg:rgba(11,23,48,.88);--alt-bg:rgba(19,35,63,.92);--btn2-bg:rgba(11,23,48,.6);--nav-shadow:rgba(3,8,20,.45)}
+:root[data-theme=light]{color-scheme:light;--night:#F4F6FA;--dusk:#FFFFFF;--starlight:#0B1730;--haze:#3E4B63;--clear:#174A8C;--rule:#D3DBE7;--midnight:#FFFFFF;--band-bg:rgba(244,246,250,.88);--alt-bg:rgba(233,238,246,.92);--btn2-bg:rgba(255,255,255,.7);--nav-shadow:rgba(11,23,48,.08)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--night:#F4F6FA;--dusk:#FFFFFF;--starlight:#0B1730;--haze:#3E4B63;--clear:#174A8C;--rule:#D3DBE7;--midnight:#FFFFFF;--band-bg:rgba(244,246,250,.88);--alt-bg:rgba(233,238,246,.92);--btn2-bg:rgba(255,255,255,.7);--nav-shadow:rgba(11,23,48,.08)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--starlight);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+#fluid{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.page{position:relative;z-index:1}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em;color:var(--starlight)}
+h1{font-size:clamp(38px,5.4vw,54px)}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:20px;margin:0 0 10px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--clear)}
+a:focus-visible{outline:3px solid var(--clear);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px);background:var(--band-bg)}
+.alt{background:var(--alt-bg)}
+.wrap{max-width:1080px;margin:0 auto}
+.todo{color:var(--clear);border:1px dashed var(--clear);padding:0 6px;border-radius:4px;font-size:.92em}
+.draft{background:var(--dusk);color:var(--haze);font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px dashed var(--rule)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--midnight);border-bottom:1px solid var(--rule);box-shadow:0 8px 24px var(--nav-shadow)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+nav b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:19px}
+nav .links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav .links a{color:var(--starlight);text-decoration:none;font-size:15px;padding:10px;border-radius:6px}
+nav .links a:hover{background:var(--dusk)}
+nav .links{align-items:center}
+#theme{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:10px;background:transparent;color:var(--starlight);cursor:pointer;margin-left:6px}
+#theme:hover{background:var(--dusk)}
+#theme:focus-visible{outline:3px solid var(--clear);outline-offset:2px}
+#theme svg{fill:currentColor;stroke:currentColor}
+#theme .moon{stroke:none}
+#theme .sun{display:none}
+.is-dark #theme .moon{display:none}.is-dark #theme .sun{display:inline}
+@media(max-width:640px){nav .in{flex-direction:column;align-items:flex-start;gap:4px;padding-block:10px}nav .links{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;margin-inline:-10px;scrollbar-width:none}nav .links a{flex:none}}
+
+.hero{background:transparent;min-height:min(78vh,720px);display:grid;align-items:center}
+.hero .wrap{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.photo{width:clamp(150px,20vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--rule);box-shadow:0 0 0 8px color-mix(in srgb,var(--clear) 10%,transparent);display:block}
+.photo b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(44px,6vw,64px);font-weight:400;color:var(--starlight);line-height:1}
+.hero .lead{font-size:clamp(19px,2vw,22px);color:var(--starlight);margin-bottom:24px}
+.hero .hint{font-size:14px;color:var(--haze);margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--amber);color:var(--on-amber)}
+.btn.s{border:1px solid var(--rule);background:var(--btn2-bg);color:var(--starlight)}
+.btn:focus-visible{outline:3px solid var(--clear);outline-offset:3px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.band>.wrap>p,.two p{color:var(--starlight)}
+.band>.wrap>h2+p{color:var(--haze)}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--haze)}
+
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 24px;border-top:1px solid var(--rule);padding:18px 0}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list .when{color:var(--haze);font-size:15px;padding-top:3px}
+.list .what h3 a{color:var(--starlight);text-decoration:none}
+.list .what h3 a:hover{color:var(--clear);text-decoration:underline}
+.more{font-weight:600;text-decoration:none}
+.more::after{content:' \2192'}
+.list .what span{color:var(--haze);font-size:16px}
+@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}}
+
+.areas{display:grid;gap:0;margin-top:16px}
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 40px;border-top:1px solid var(--rule);padding:24px 0}
+.area:last-child{border-bottom:1px solid var(--rule)}
+.area h3{margin:0}
+.area p{color:var(--haze);font-size:16px;margin:0 0 12px}
+@media(max-width:760px){.area{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--dusk);border:1px solid var(--rule);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.card p{color:var(--haze);font-size:16px;flex:1}
+.card a{font-weight:600;text-decoration:none}
+.likes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+.likes h3{font-size:18px;font-family:Inter,system-ui,sans-serif;font-weight:600;margin-bottom:10px}
+.likes ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.likes li span{display:block;color:var(--haze);font-size:15px}
+
+.contact h2{margin-bottom:24px}
+.ctiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+@media(max-width:560px){.ctiles{grid-template-columns:minmax(0,1fr)}}
+.ctile{display:flex;align-items:center;gap:16px;min-height:88px;background:var(--dusk);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--starlight);transition:border-color .2s,transform .2s}
+a.ctile:hover{border-color:var(--clear);transform:translateY(-2px)}
+a.ctile:focus-visible{outline:2px solid var(--clear);outline-offset:3px}
+.ctile .ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);color:var(--clear)}
+.ctile .ic svg{width:22px;height:22px}
+.ctile .tx{min-width:0;display:flex;flex-direction:column}
+.ctile b{font-weight:600;font-size:17px}
+.ctile .h{color:var(--haze);font-size:15px;overflow-wrap:break-word}
+.ctile .go{margin-left:auto;color:var(--haze);flex:none}
+a.ctile:hover .go{color:var(--clear)}
+.where{margin:18px 0 0;color:var(--haze);font-size:15px}
+@media(max-width:420px){.ctile{gap:12px;padding:16px}.ctile .ic{width:40px;height:40px}.ctile .h{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ctile{transition:none}a.ctile:hover{transform:none}}
+
+.skip{position:absolute;left:16px;top:-60px;z-index:10;background:var(--amber);color:var(--on-amber);padding:10px 16px;border-radius:6px;font-weight:600}
+.skip:focus{top:12px}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--haze);border-top:1px solid var(--rule);background:var(--night)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.draft,#fluid{display:none}.band,.alt{background:none}}
 </style>
+<script>
+{ // theme: a saved choice wins, otherwise follow the device
+  let t=null;try{t=localStorage.getItem('theme')}catch(e){}
+  if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+}
+</script>
 </head>
 <body>
-<main>
-  <h1>Ninad Gawad</h1>
-  <p>Technology executive in financial services. AI, platform modernization and regulated delivery at scale.</p>
-  <p>Full site coming soon. Meanwhile, read my <a href="https://github.com/ninadgawad/software-factory-playbook">Software Factory Playbook</a> and <a href="https://github.com/ninadgawad/Leadership-Playbook">Leadership Playbook</a>, or find me on <a href="https://github.com/ninadgawad">GitHub</a>.</p>
-</main>
+<canvas id="fluid" aria-hidden="true"></canvas>
+<div class="page">
+<a class="skip" href="#about">Skip to content</a>
+
+
+<nav aria-label="Main">
+  <div class="in">
+    <b>Ninad Gawad</b>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#skills-overview">What I do</a>
+      <a href="#projects">Projects</a>
+      <a href="#blog">Blog</a>
+      <a href="#likes">Things I like</a>
+      <a class="c" href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch to light theme" title="Switch theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke-width="2" stroke-linecap="round"/></g></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <img class="photo" src="headshot.jpg" width="220" height="220" alt="Ninad Gawad, smiling, in a dark suit and blue tie">
+    <div>
+      <h1>Ninad Gawad</h1>
+      <p class="lead">Technology leader: platforms, AI and engineering at scale.</p>
+      <div class="cta">
+        <a class="btn p" href="https://www.linkedin.com/in/ninadgawad/">LinkedIn</a>
+        <a class="btn s" href="https://github.com/ninadgawad">GitHub</a>
+      </div>
+      <p class="hint">Move, tap or scroll to stir the evening sky.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <h2>About</h2>
+    <div>
+      <p>I'm a technology leader with more than 22 years in enterprise software. I build and lead engineering teams, and I enjoy the work where architecture, delivery and people meet.</p>
+      <p>My interests are platform engineering, cloud-native architecture, data platforms and putting AI to practical use in software delivery. Outside work I write playbooks on engineering leadership and experiment with AI agents, quantum computing and astronomy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills-overview">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <p>The kinds of problems I like to work on, and the skills I bring to them.</p>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Personal projects</h2>
+    <p>Writing and code I publish in my own time.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band alt" id="blog">
+  <div class="wrap">
+    <h2>Blog</h2>
+    <p>Technology Discussion: practical fixes and how-tos from my hands-on years with Java, Eclipse, Maven and Android.</p>
+    <p><a class="more" href="https://ninadgawad.wordpress.com/">Read the blog</a></p>
+  </div>
+</section>
+
+<section class="band" id="likes">
+  <div class="wrap">
+    <h2>Things I like</h2>
+    <p>Books, tools and corners of the internet I keep coming back to.</p>
+    <div class="likes" id="likesgrid"></div>
+  </div>
+</section>
+
+<section class="band alt contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+<div>
+    <ul class="ctiles">
+      <li><a class="ctile" href="https://www.linkedin.com/in/ninadgawad/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10.5V17"/></svg></span><span class="tx"><b>LinkedIn</b><span class="h">linkedin.com/in/ninadgawad</span></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a class="ctile" href="https://github.com/ninadgawad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span class="tx"><b>GitHub</b><span class="h">github.com/ninadgawad</span></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a class="ctile" href="https://ninadgawad.wordpress.com/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="tx"><b>Blog</b><span class="h">ninadgawad.wordpress.com</span></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a class="ctile" href="https://x.com/ninadgawad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke-width="0"/><path d="M4 4h4.5L20 20h-4.5z"/><path d="M20 4l-6.6 7.2M4 20l6.6-7.2"/></svg></span><span class="tx"><b>X (Twitter)</b><span class="h">@ninadgawad</span></span><span class="go" aria-hidden="true">→</span></a></li>
+    </ul>
+    <p class="where"><svg width="16" height="16" style="vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New York metro area</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Ninad Gawad</span>
+    <span>Views are my own and do not represent my employer.</span>
+  </div>
+</footer>
+</div>
+
+<script>
+{
+  const T=t=>`<span class="todo">${t}</span>`;
+  const areas=[
+    ['Engineering leadership','Building teams, growing engineers and setting a clear technical direction.',['Team building','Strategy and roadmaps','Coaching','Agile delivery']],
+    ['Architecture and platforms','Designing systems that scale and stay easy to change.',['Enterprise architecture','Microservices','Cloud-native','Platform engineering','Legacy modernization']],
+    ['Data','Platforms for processing and analysing large datasets.',['Spark and Scala','Streaming','Data warehousing','SQL and NoSQL']],
+    ['Applied AI','Putting LLMs and agents to practical use in how software gets built.',['LLM architectures','AI agents','MCP servers','AI governance']],
+    ['Hands-on engineering','I still write code to stay close to the craft.',['Java and Spring Boot','Python','React and TypeScript','Kubernetes']]
+  ];
+  const likes=[
+    ['Reading',[['The Forward Deployed Engineer','by Paden Gayle, currently reading'],['An Elegant Puzzle','by Will Larson, on running engineering organisations']]],
+    ['Tools I use',[['Claude Code and GitHub Copilot','for AI-assisted coding'],['Obsidian','for notes and drafting my playbooks']]],
+    ['Outside tech',[['Astronomy','a long-time hobby'],['Quantum computing','exploring it for fun']]]
+  ];
+  const cards=[
+    ['Software Factory Playbook','How to industrialize software delivery with AI agents, and when to use a factory, an agent swarm or a multi-agent system.','https://github.com/ninadgawad/software-factory-playbook'],
+    ['Leadership Playbook','My working notes on how to build and run engineering teams: principles, decision rules and trade-offs.','https://github.com/ninadgawad/Leadership-Playbook'],
+    ['Agentic architecture wiki','Notes on designing systems with LLMs and AI agents.','https://github.com/ninadgawad/agentic-architecture-wiki'],
+    ['Architecture patterns','Domain-driven design, hexagonal architecture and other patterns, with Java examples.','https://github.com/ninadgawad/architecture-patterns']
+  ];
+  const row=([w,t,s])=>`<li><div class="when">${w}</div><div class="what"><h3>${t}</h3><span>${s}</span></div></li>`;
+  const $=id=>document.getElementById(id);
+  $('areas').innerHTML=areas.map(([t,d,k])=>`<div class="area"><h3>${t}</h3><div><p>${d}</p><div class="skills">${k.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+  $('likesgrid').innerHTML=likes.map(([h,items])=>`<div><h3>${h}</h3><ul>${items.map(([t,d])=>`<li>${t}<span>${d}</span></li>`).join('')}</ul></div>`).join('');
+  $('cards').innerHTML=cards.map(([t,d,u])=>`<article class="card"><h3>${t}</h3><p>${d}</p><a href="${u}">View on GitHub</a></article>`).join('');
+  $('yr').textContent=new Date().getFullYear();
+  const btn=$('theme');
+  const isDark=()=>document.documentElement.classList.contains('is-dark');
+  const label=()=>btn.setAttribute('aria-label',isDark()?'Switch to light theme':'Switch to dark theme');
+  btn.addEventListener('click',()=>{
+    const next=isDark()?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem('theme',next)}catch(e){}
+    window.__fluidTheme&&window.__fluidTheme();label();
+  });
+  setTimeout(label,0);
+}
+</script>
+<script>
+{
+  // Evening-sky fluid: a small Jos Stam stable-fluids grid, drawn upscaled behind the page.
+  const cv=document.getElementById('fluid');
+  const cx=cv.getContext('2d',{alpha:false});
+  const N=80,S=N+2,size=S*S,IT=12;
+  const A=()=>new Float32Array(size);
+  let u=A(),v=A(),u0=A(),v0=A(),d=A(),d0=A();
+  const I=(i,j)=>i+S*j;
+  cv.width=N;cv.height=N;
+  const img=cx.createImageData(N,N);
+  let night=[11,23,48],clear=[143,184,232],MAX=0.22;
+  const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':!matchMedia('(prefers-color-scheme: light)').matches};
+  function palette(){const k=dark();night=k?[11,23,48]:[244,246,250];clear=[143,184,232];MAX=k?0.22:0.25;document.documentElement.classList.toggle('is-dark',k)}
+  palette();window.__fluidTheme=()=>{palette();draw()};
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>window.__fluidTheme());
+  function bnd(b,x){
+    for(let i=1;i<=N;i++){
+      x[I(0,i)]=b===1?-x[I(1,i)]:x[I(1,i)];x[I(N+1,i)]=b===1?-x[I(N,i)]:x[I(N,i)];
+      x[I(i,0)]=b===2?-x[I(i,1)]:x[I(i,1)];x[I(i,N+1)]=b===2?-x[I(i,N)]:x[I(i,N)];
+    }
+    x[I(0,0)]=.5*(x[I(1,0)]+x[I(0,1)]);x[I(0,N+1)]=.5*(x[I(1,N+1)]+x[I(0,N)]);
+    x[I(N+1,0)]=.5*(x[I(N,0)]+x[I(N+1,1)]);x[I(N+1,N+1)]=.5*(x[I(N,N+1)]+x[I(N+1,N)]);
+  }
+  function lin(b,x,x0,a,c){
+    for(let k=0;k<IT;k++){
+      for(let j=1;j<=N;j++)for(let i=1;i<=N;i++)
+        x[I(i,j)]=(x0[I(i,j)]+a*(x[I(i-1,j)]+x[I(i+1,j)]+x[I(i,j-1)]+x[I(i,j+1)]))/c;
+      bnd(b,x);
+    }
+  }
+  function diffuse(b,x,x0,diff,dt){if(!diff){x.set(x0);bnd(b,x);return}const a=dt*diff*N*N;lin(b,x,x0,a,1+4*a)}
+  function advect(b,dd,d0,uu,vv,dt){
+    const dt0=dt*N;
+    for(let j=1;j<=N;j++)for(let i=1;i<=N;i++){
+      let x=i-dt0*uu[I(i,j)],y=j-dt0*vv[I(i,j)];
+      x=Math.min(Math.max(x,.5),N+.5);y=Math.min(Math.max(y,.5),N+.5);
+      const i0=x|0,j0=y|0,s1=x-i0,t1=y-j0,s0=1-s1,t0=1-t1;
+      dd[I(i,j)]=s0*(t0*d0[I(i0,j0)]+t1*d0[I(i0,j0+1)])+s1*(t0*d0[I(i0+1,j0)]+t1*d0[I(i0+1,j0+1)]);
+    }
+    bnd(b,dd);
+  }
+  function project(uu,vv,p,div){
+    for(let j=1;j<=N;j++)for(let i=1;i<=N;i++){
+      div[I(i,j)]=-.5*(uu[I(i+1,j)]-uu[I(i-1,j)]+vv[I(i,j+1)]-vv[I(i,j-1)])/N;p[I(i,j)]=0;
+    }
+    bnd(0,div);bnd(0,p);lin(0,p,div,1,4);
+    for(let j=1;j<=N;j++)for(let i=1;i<=N;i++){
+      uu[I(i,j)]-=.5*N*(p[I(i+1,j)]-p[I(i-1,j)]);vv[I(i,j)]-=.5*N*(p[I(i,j+1)]-p[I(i,j-1)]);
+    }
+    bnd(1,uu);bnd(2,vv);
+  }
+  function step(dt){
+    [u0,u]=[u,u0];diffuse(1,u,u0,0,dt);[v0,v]=[v,v0];diffuse(2,v,v0,0,dt);
+    project(u,v,u0,v0);
+    [u0,u]=[u,u0];[v0,v]=[v,v0];advect(1,u,u0,u0,v0,dt);advect(2,v,v0,u0,v0,dt);
+    project(u,v,u0,v0);
+    [d0,d]=[d,d0];diffuse(0,d,d0,.00002,dt);[d0,d]=[d,d0];advect(0,d,d0,u,v,dt);
+    for(let k=0;k<size;k++){d[k]*=.993;u[k]*=.995;v[k]*=.995}
+  }
+  function splat(gx,gy,fx,fy,amt,r){
+    const ci=Math.round(gx),cj=Math.round(gy);
+    for(let j=cj-r;j<=cj+r;j++)for(let i=ci-r;i<=ci+r;i++){
+      if(i<1||j<1||i>N||j>N)continue;
+      const w=Math.exp(-((i-gx)**2+(j-gy)**2)/(r*r*.6));
+      u[I(i,j)]+=fx*w;v[I(i,j)]+=fy*w;d[I(i,j)]=Math.min(1.4,d[I(i,j)]+amt*w);
+    }
+  }
+  function draw(){
+    const px=img.data;
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+      const t=Math.min(1,d[I(i+1,j+1)])*MAX,o=4*(i+N*j);
+      px[o]=night[0]+t*(clear[0]-night[0]);px[o+1]=night[1]+t*(clear[1]-night[1]);px[o+2]=night[2]+t*(clear[2]-night[2]);px[o+3]=255;
+    }
+    cx.putImageData(img,0,0);
+  }
+  const toGrid=(x,y)=>[x/innerWidth*N+.5,y/innerHeight*N+.5];
+  let t=0;
+  function idle(){
+    t+=.006;
+    const gx=N*(.5+.32*Math.sin(t*1.3)),gy=N*(.45+.28*Math.sin(t*.9+1));
+    splat(gx,gy,.9*Math.cos(t*1.7),.9*Math.sin(t*1.1),.1,4);
+  }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){
+    for(let k=0;k<160;k++){idle();if(k%40===0)splat(N*.3,N*.6,1.5,-1,.6,5);step(.1)}
+    draw();
+  }else{
+    let last=null,run=true,raf=0;
+    addEventListener('pointermove',e=>{
+      const [gx,gy]=toGrid(e.clientX,e.clientY);
+      if(last){const fx=(e.clientX-last[0])/innerWidth*60,fy=(e.clientY-last[1])/innerHeight*60;
+        splat(gx,gy,Math.max(-8,Math.min(8,fx)),Math.max(-8,Math.min(8,fy)),.5,4)}
+      last=[e.clientX,e.clientY];
+    },{passive:true});
+    addEventListener('pointerleave',()=>{last=null});
+    addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY]},{passive:true});
+    let sy=scrollY;
+    addEventListener('scroll',()=>{
+      const dy=scrollY-sy;sy=scrollY;
+      const f=Math.max(-6,Math.min(6,-dy/12));
+      for(let k=0;k<3;k++)splat(N*(.15+.7*Math.random()),dy>0?N*.92:N*.08,(Math.random()-.5)*2,f,.18,4);
+    },{passive:true});
+    function loop(){if(!run)return;idle();step(.1);draw();raf=requestAnimationFrame(loop)}
+    document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){cancelAnimationFrame(raf);loop()}});
+    splat(N*.25,N*.55,3,-2,1.2,8);splat(N*.75,N*.4,-3,1.5,1.1,8);splat(N*.5,N*.8,0,-3,1,7);
+    loop();
+  }
+}
+</script>
 </body>
 </html>
